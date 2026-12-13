@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents · Youth Ministry</title>
+<meta name="description" content="Documents from the Youth Ministry at Point Community Church.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d5a48'/%3E%3Cpath d='M11 7h7l5 5v11a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z' fill='%23fbf9f4'/%3E%3Cpath d='M18 7v5h5z' fill='%23c9c3b6'/%3E%3C/svg%3E">
+<script>
+  // Apply the stored theme before first paint so there is no flash.
+  try {
+    var saved = localStorage.getItem("ymp-theme");
+    document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+  } catch (e) {}
+</script>
+<style>
+/* __FONTS__ */
+
+:root{
+  --paper:#fbf9f4;
+  --page:#e9e5dc;
+  --ink:#171614;
+  --body:#2a2620;
+  --muted:#6b655c;
+  --rule:#d8d2c6;
+  --accent:#3d5a48;
+  --wash:#f2f0e8;
+  --warm:#96602a;
+  --shadow:0 8px 30px rgba(0,0,0,.12);
+  --serif:"Spectral",Georgia,"Iowan Old Style",serif;
+  --sans:"IBM Plex Sans",-apple-system,Segoe UI,Roboto,sans-serif;
+}
+:root[data-theme="dark"]{
+  --paper:#151613;
+  --page:#0d0e0c;
+  --ink:#ece7dd;
+  --body:#d6d0c4;
+  --muted:#b3ada1;
+  --rule:#31332c;
+  --accent:#93bb9f;
+  --wash:#1e211b;
+  --warm:#e2a15f;
+  --shadow:0 10px 34px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+
+.sheet{max-width:44rem;margin:0 auto;padding:26px 20px 34px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+
+/* header */
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.eyebrow{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.theme-toggle{
+  width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;
+  color:var(--muted);border-radius:999px;cursor:pointer;margin:-10px -10px -10px 0;
+}
+.theme-toggle:hover{color:var(--accent)}
+.theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-toggle svg{width:20px;height:20px;display:none}
+.i-moon{fill:currentColor;stroke:none}
+.i-sun{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+:root[data-theme="dark"] .i-moon{display:block}
+:root[data-theme="light"] .i-sun{display:block}
+
+h1{
+  font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.04;
+  letter-spacing:-.015em;margin-top:14px;
+}
+
+/* search */
+.searchwrap{position:relative;margin-top:18px}
+.searchwrap svg{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:17px;height:17px;color:var(--accent);pointer-events:none;
+  fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;
+}
+#q{
+  width:100%;height:48px;border-radius:12px;border:1px solid var(--rule);
+  background:var(--wash);color:var(--ink);font-family:var(--sans);font-size:14.5px;
+  padding:0 14px 0 41px;-webkit-appearance:none;appearance:none;
+}
+#q::placeholder{color:var(--muted)}
+#q:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  #q{padding-right:44px}
+  .clear{
+    position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:999px;
+    background:transparent;color:var(--muted);cursor:pointer;
+  }
+  .clear:hover{color:var(--ink)}
+  .clear:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .clear[hidden]{display:none}
+  .clear svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+
+/* sort */
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.sortbtn{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;
+  border:1px solid var(--rule);border-radius:999px;background:transparent;
+  color:var(--body);font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;
+  cursor:pointer;
+}
+.sortbtn:hover{color:var(--ink);border-color:var(--muted)}
+.sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sortbtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* list */
+.list{display:grid;grid-template-columns:1fr}
+.list{margin-top:16px;gap:9px}
+.row{
+  display:flex;align-items:center;gap:13px;padding:12px;
+  background:var(--wash);border-radius:13px;
+}
+.row:hover{outline:1px solid var(--rule)}
+.row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip{
+  width:48px;height:62px;border-radius:8px;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.02em;
+  background:rgba(147,187,159,.14);color:var(--accent);
+}
+:root[data-theme="light"] .chip{background:rgba(61,90,72,.10)}
+.txt{min-width:0;flex:1}
+.txt b{display:block;font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.25}
+.txt em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:3px}
+.txt .snip{
+  display:block;font-style:normal;font-size:11.5px;color:var(--muted);
+  margin-top:4px;line-height:1.4;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.snip mark{background:transparent;color:var(--warm);font-weight:600}
+.chev{width:16px;height:16px;color:var(--muted);flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* tablet and desktop: cards in a grid, filled left to right, top to bottom */
+@media screen and (min-width:640px){
+  .list{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+  .row{
+    display:grid;grid-template-columns:1fr auto;grid-template-areas:"chip chev" "txt txt";
+    align-items:start;row-gap:12px;padding:15px;min-height:152px;align-content:start;
+  }
+  .row .chip{grid-area:chip;width:46px;height:58px}
+  .row .txt{grid-area:txt}
+  .row .chev{grid-area:chev;margin-top:4px}
+  .txt b{font-size:15px}
+}
+
+/* states + footer */
+.status{font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.empty{
+  margin-top:16px;padding:20px 16px;border:1px dashed var(--rule);border-radius:13px;
+  font-size:13px;color:var(--muted);line-height:1.5;
+}
+.empty b{color:var(--ink);font-weight:500}
+.foot{
+  display:flex;justify-content:space-between;gap:12px;margin-top:auto;
+  padding-top:14px;border-top:1px solid var(--rule);
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.status{padding-bottom:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media screen and (min-width:860px){
+  body{background:var(--page);padding:34px 20px 60px}
+  .sheet{background:var(--paper);border-radius:6px;box-shadow:var(--shadow);padding:38px 44px 44px}
+  h1{font-size:34px}
+}
+@media screen and (min-width:1000px){
+  .sheet{max-width:60rem}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .sheet{box-shadow:none;padding:0}
+  .theme-toggle,.searchwrap{display:none}
+  .row{background:none;border-bottom:1px solid #ddd;border-radius:0}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="topline">
+    <div class="eyebrow">Youth Ministry</div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 14.9A8.9 8.9 0 0 1 9.1 3.4 9 9 0 1 0 20.6 14.9Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+    </button>
+  </div>
+
+  <h1>Documents</h1>
+
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input id="q" type="search" placeholder="Search documents" aria-label="Search documents"
+           autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+    <button class="clear" id="clear" type="button" aria-label="Clear search" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="controls">
+    <div class="status" id="status" aria-live="polite">Loading documents…</div>
+    <button class="sortbtn" id="sort" type="button" aria-label="Sorted newest first. Switch to oldest first.">
+      <span id="sortLabel">Newest first</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/></svg>
+    </button>
+  </div>
+
+  <p class="sr" id="announce" aria-live="polite"></p>
+
+  <div class="list" id="list"></div>
+  <div id="empty" class="empty" hidden></div>
+
+  <footer class="foot"><span>Youth Ministry</span><span>Point Community Church</span></footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var listEl = document.getElementById("list");
+  var statusEl = document.getElementById("status");
+  var emptyEl = document.getElementById("empty");
+  var inputEl = document.getElementById("q");
+  var announceEl = document.getElementById("announce");
+
+  var docs = [];      // manifest entries
+  var index = [];     // {doc, title, tags, desc, body, score sources}
+  var ready = false;
+  var sortDir = "desc";   // newest first on every load; nothing is remembered
+
+  function sortLabel() {
+    return sortDir === "desc" ? "newest first" : "oldest first";
+  }
+
+  function norm(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function initials(title) {
+    var words = String(title || "").split(/\s+/).filter(function (w) {
+      return w && !/^(of|the|and|for|a|an|to|in)$/i.test(w);
+    });
+    var s = words.slice(0, 3).map(function (w) { return w.charAt(0); }).join("");
+    return (s || "D").toUpperCase();
+  }
+
+  function monthLabel(value) {
+    // "2026-12" or "2026-12-13" -> "Dec 2026"
+    var m = /^(\d{4})-(\d{2})/.exec(String(value || ""));
+    if (!m) return String(value || "");
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var mi = parseInt(m[2], 10) - 1;
+    return (months[mi] || "") + " " + m[1];
+  }
+
+  function makeRow(doc, snippetHtml, tokens) {
+    var a = document.createElement("a");
+    a.className = "row";
+    a.href = "./" + doc.file;
+
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    chip.setAttribute("aria-hidden", "true");
+    chip.textContent = initials(doc.title);
+
+    var txt = document.createElement("span");
+    txt.className = "txt";
+    var b = document.createElement("b");
+    if (tokens && tokens.length) b.innerHTML = highlightIn(doc.title, tokens);
+    else b.textContent = doc.title;
+    var em = document.createElement("em");
+    em.textContent = doc.date ? "Updated " + monthLabel(doc.date) : (doc.description || "");
+    txt.appendChild(b);
+    txt.appendChild(em);
+    if (snippetHtml) {
+      var snip = document.createElement("span");
+      snip.className = "snip";
+      snip.innerHTML = snippetHtml;
+      txt.appendChild(snip);
+    }
+
+    var chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    chev.setAttribute("class", "chev");
+    chev.setAttribute("viewBox", "0 0 24 24");
+    chev.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "m9 5 7 7-7 7");
+    chev.appendChild(path);
+
+    a.appendChild(chip);
+    a.appendChild(txt);
+    a.appendChild(chev);
+    return a;
+  }
+
+  function render(entries, query, tokens) {
+    entries = entries.slice().sort(function (a, b) {
+      var d = String(a.doc.date || "").localeCompare(String(b.doc.date || ""));
+      return sortDir === "desc" ? -d : d;
+    });
+    listEl.innerHTML = "";
+    entries.forEach(function (e) {
+      listEl.appendChild(makeRow(e.doc, e.snippet, tokens));
+    });
+
+    var count = entries.length;
+    if (query) {
+      emptyEl.hidden = count !== 0;
+      if (!count) {
+        emptyEl.innerHTML = "Nothing matches <b>" + escapeHtml(query) + "</b>. Try a shorter word, " +
+          "or a word you remember from the document itself.";
+      }
+      statusEl.textContent = count ? (count === 1 ? "1 result" : count + " results") : "";
+      announceEl.textContent = statusEl.textContent;
+    } else {
+      emptyEl.hidden = true;
+      statusEl.textContent = count
+        ? (count === 1 ? "1 document" : count + " documents")
+        : "No documents yet.";
+      announceEl.textContent = "";
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function highlightIn(text, tokens) {
+    var out = "", pos = 0, lo = String(text).toLowerCase();
+    // walk the string once, marking each token occurrence in order
+    var marks = [];
+    tokens.forEach(function (t) {
+      var at = -1;
+      while ((at = lo.indexOf(t, at + 1)) !== -1) marks.push([at, at + t.length]);
+    });
+    if (!marks.length) return escapeHtml(text);
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var merged = [];
+    marks.forEach(function (m) {
+      var last = merged[merged.length - 1];
+      if (last && m[0] <= last[1]) last[1] = Math.max(last[1], m[1]);
+      else merged.push([m[0], m[1]]);
+    });
+    merged.forEach(function (m) {
+      if (m[0] < pos) return;
+      out += escapeHtml(text.slice(pos, m[0])) + "<mark>" +
+             escapeHtml(text.slice(m[0], m[1])) + "</mark>";
+      pos = m[1];
+    });
+    return out + escapeHtml(text.slice(pos));
+  }
+
+  function snippetFor(body, tokens) {
+    if (!body) return "";
+    var lower = body.toLowerCase();
+    for (var i = 0; i < tokens.length; i++) {
+      var at = lower.indexOf(tokens[i]);
+      if (at === -1) continue;
+      var start = Math.max(0, at - 44);
+      var end = Math.min(body.length, at + tokens[i].length + 70);
+      // open on a sentence start and close on a sentence end where one sits
+      // nearby, so the excerpt reads as prose instead of clipped phrases
+      var onSentence = false;
+      if (start > 0) {
+        var from = Math.max(0, at - 90);
+        var pre = body.slice(from, at);
+        var cut = Math.max(pre.lastIndexOf(". "), pre.lastIndexOf("! "), pre.lastIndexOf("? "));
+        if (cut !== -1) { start = from + cut + 2; onSentence = true; }
+      }
+      if (!onSentence && start > 0) { var sw = body.indexOf(" ", start); if (sw !== -1 && sw < at) start = sw + 1; }
+      if (end < body.length) {
+        var after = body.slice(Math.max(at, end - 1), Math.min(body.length, end + 90));
+        var stop = after.search(/[.!?](\s|$)/);
+        if (stop !== -1) end = Math.max(at, end - 1) + stop + 1;
+        else { var ew = body.lastIndexOf(" ", end); if (ew > at) end = ew; }
+      }
+      var text = body.slice(start, end).replace(/\s+/g, " ").trim();
+      var lo = text.toLowerCase(), out = "", pos = 0, hit;
+      while ((hit = lo.indexOf(tokens[i], pos)) !== -1) {
+        out += escapeHtml(text.slice(pos, hit)) + "<mark>" +
+               escapeHtml(text.slice(hit, hit + tokens[i].length)) + "</mark>";
+        pos = hit + tokens[i].length;
+      }
+      out += escapeHtml(text.slice(pos));
+      return (start > 0 ? "\u2026 " : "") + out + (end < body.length ? " \u2026" : "");
+    }
+    return "";
+  }
+
+  function search(query) {
+    var q = norm(query);
+    if (!q) {
+      render(index.map(function (e) { return { doc: e.doc }; }), "");
+      return;
+    }
+    var tokens = q.split(" ").filter(Boolean);
+    var hits = [];
+
+    index.forEach(function (e) {
+      var rank = -1;
+      var ok = tokens.every(function (t) {
+        if (e.title.indexOf(t) !== -1) { rank = Math.max(rank, 0); return true; }
+        if (e.tags.indexOf(t) !== -1) { rank = Math.max(rank, 1); return true; }
+        if (e.desc.indexOf(t) !== -1) { rank = Math.max(rank, 2); return true; }
+        if (e.body.indexOf(t) !== -1) { rank = Math.max(rank, 3); return true; }
+        return false;
+      });
+      if (ok) {
+        hits.push({
+          doc: e.doc,
+          rank: rank,
+          weight: tokens.reduce(function (n, t) {
+            return n + (e.title.indexOf(t) !== -1 ? 3 : 0) + (e.tags.indexOf(t) !== -1 ? 2 : 0);
+          }, 0),
+          snippet: (function () {
+            // Show real evidence of the match. Body copy wins when the word is
+            // in it, because that proves the document itself contains it and
+            // not just its metadata; otherwise fall back to the blurb.
+            var inBody = tokens.some(function (t) { return e.body.indexOf(t) !== -1; });
+            if (inBody) {
+              var fromBody = snippetFor(e.doc.bodyText, tokens);
+              if (fromBody) return fromBody;
+            }
+            var inDesc = tokens.some(function (t) { return e.desc.indexOf(t) !== -1; });
+            if (inDesc && e.doc.description) return highlightIn(e.doc.description, tokens);
+            if (e.doc.description) return escapeHtml(e.doc.description);
+            return "";
+          })()
+        });
+      }
+    });
+
+    hits.sort(function (a, b) {
+      return a.rank - b.rank || b.weight - a.weight ||
+        String(b.doc.date || "").localeCompare(String(a.doc.date || ""));
+    });
+    render(hits, query, tokens);
+  }
+
+  function buildIndex(doc, htmlText) {
+    var entry = {
+      doc: doc,
+      title: norm(doc.title),
+      tags: norm((doc.tags || []).join(" ")),
+      desc: norm(doc.description || ""),
+      body: ""
+    };
+    if (htmlText) {
+      try {
+        var parsed = new DOMParser().parseFromString(htmlText, "text/html");
+        parsed.querySelectorAll("script,style,noscript").forEach(function (n) { n.remove(); });
+        var main = parsed.querySelector("main");
+        if (!main) {
+          // no <main>: use the body but drop the page furniture, so a search
+          // for a word in the shared header or footer does not hit every file
+          main = parsed.body;
+          if (main) {
+            main.querySelectorAll("header,footer,nav,aside").forEach(function (n) { n.remove(); });
+          }
+        }
+        // close each block with a period before flattening, so an excerpt never
+        // runs a label straight into the paragraph beneath it
+        var text = "";
+        if (main) {
+          var flat = main.innerHTML.replace(
+            /<\/(p|li|h[1-6]|blockquote|div|section|article|tr|figcaption|dt|dd)>/gi, ". ");
+          text = new DOMParser().parseFromString(flat, "text/html").body.textContent
+            .replace(/(\s*\.\s*){2,}/g, ". ").replace(/\s+/g, " ").trim();
+        }
+        entry.body = norm(text);
+        entry.doc.bodyText = text;
+        // pick up optional metadata written into the document itself
+        var mt = parsed.querySelector('meta[name="doc-tags"]');
+        if (mt) entry.tags = (entry.tags + " " + norm(mt.getAttribute("content"))).trim();
+      } catch (err) {
+        console.warn("Could not index", doc.file, err);
+      }
+    }
+    return entry;
+  }
+
+  function load() {
+    fetch("./documents.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (manifest) {
+        docs = Array.isArray(manifest) ? manifest : (manifest.documents || []);
+        docs.sort(function (a, b) {
+          return String(b.date || "").localeCompare(String(a.date || ""));
+        });
+        index = docs.map(function (d) { return buildIndex(d, null); });
+        ready = true;
+        render(index.map(function (e) { return { doc: e.doc }; }), "");
+
+        // full-text pass: fetch each document so body copy is searchable too
+        return Promise.all(docs.map(function (doc) {
+          return fetch("./" + doc.file, { cache: "no-store" })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (t) {
+              var built = buildIndex(doc, t);
+              for (var i = 0; i < index.length; i++) {
+                if (index[i].doc === doc) { index[i] = built; break; }
+              }
+            })
+            .catch(function () { /* list still works without body text */ });
+        }));
+      })
+      .then(function () {
+        if (inputEl.value) search(inputEl.value);
+        else statusEl.textContent = docs.length
+          ? (docs.length === 1 ? "1 document" : docs.length + " documents")
+          : "No documents yet.";
+      })
+      .catch(function (err) {
+        statusEl.textContent = "Could not load the document list.";
+        emptyEl.hidden = false;
+        emptyEl.innerHTML = "The list file (<b>documents.json</b>) did not load. " +
+          "If you opened this page straight from a folder, open it over the web instead.";
+        console.warn(err);
+      });
+  }
+
+  var timer = null;
+  var clearEl = document.getElementById("clear");
+  function syncClear() { clearEl.hidden = inputEl.value.length === 0; }
+
+  inputEl.addEventListener("input", function () {
+    syncClear();
+    clearTimeout(timer);
+    var v = inputEl.value;
+    timer = setTimeout(function () { if (ready) search(v); }, 90);
+  });
+  inputEl.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { inputEl.value = ""; syncClear(); search(""); }
+  });
+  clearEl.addEventListener("click", function () {
+    inputEl.value = "";
+    syncClear();
+    search("");
+    inputEl.focus();
+  });
+
+  var sortEl = document.getElementById("sort");
+  var sortLabelEl = document.getElementById("sortLabel");
+  sortEl.addEventListener("click", function () {
+    sortDir = sortDir === "desc" ? "asc" : "desc";
+    sortLabelEl.textContent = sortDir === "desc" ? "Newest first" : "Oldest first";
+    sortEl.setAttribute("aria-label", sortDir === "desc"
+      ? "Sorted newest first. Switch to oldest first."
+      : "Sorted oldest first. Switch to newest first.");
+    if (ready) search(inputEl.value);
+  });
+
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var root = document.documentElement;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    this.setAttribute("aria-label", next === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    try { localStorage.setItem("ymp-theme", next); } catch (e) {}
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
