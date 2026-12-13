@@ -3,7 +3,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 CH = "/root/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome"
-SITE = "https://brimdor.github.io/youth-ministry/"
+SITE = "https://pointcommunity.github.io/pointyouth/"
 SHOTS = "/root/work/ym-docs-1797125047/"
 fails = []
 
